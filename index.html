@@ -1,1 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexTrade Global connects African businesses with buyers and suppliers around the world.">
+  <title>NexTrade Global | Trade Beyond Borders</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      font-family: Arial, sans-serif;
+      color: #183044;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 7%;
+      border-bottom: 1px solid #edf0f2;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #176b9b;
+    }
+
+    .logo span {
+      color: #f2a63b;
+    }
+
+    nav a {
+      color: #183044;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 90px 7%;
+      background: linear-gradient(120deg, #edf7fc, #f9fbfd);
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #dceff9;
+      color: #176b9b;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.15;
+      max-width: 850px;
+      margin: auto;
+      color: #173b54;
+    }
+
+    .hero h1 span {
+      color: #e99b30;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 22px auto;
+      color: #607483;
+      font-size: 17px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #176b9b;
+      color: white;
+    }
+
+    .secondary {
+      border: 1px solid #176b9b;
+      color: #176b9b;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: #173b54;
+    }
+
+    .section-title p {
+      color: #71818d;
+      margin-top: 8px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .category {
+      padding: 28px;
+      border: 1px solid #edf0f2;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .category .emoji {
+      font-size: 38px;
+    }
+
+    .category h3 {
+      margin: 14px 0 8px;
+    }
+
+    .category p {
+      color: #71818d;
+      font-size: 14px;
+    }
+
+    .directions {
+      background: #f3f8fb;
+    }
+
+    .direction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .direction-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #e8eef2;
+    }
+
+    .direction-card h3 {
+      margin-bottom: 10px;
+      color: #176b9b;
+    }
+
+    footer {
+      background: #173b54;
+      color: white;
+      padding: 35px 7%;
+      text-align: center;
+    }
+
+    footer p {
+      color: #c7d8e3;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav a {
+        margin: 0 7px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 65px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">NexTrade<span>.</span></div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Products</a>
+      <a href="#trade">Trade</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="tag">🌍 Connecting Africa to the World</div>
+
+      <h1>
+        Trade Beyond <span>Borders.</span>
+      </h1>
+
+      <p>
+        Discover global opportunities, connect with suppliers
+        and buyers, and take your business to the world
+        with NexTrade.
+      </p>
+
+      <div class="actions">
+        <a href="#categories" class="btn primary">
+          Explore Products
+        </a>
+
+        <a href="#trade" class="btn secondary">
+          Start Trading
+        </a>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="section-title">
+        <h2>Explore Categories</h2>
+        <p>Find products and opportunities across industries.</p>
+      </div>
+
+      <div class="categories">
+        <div class="category">
+          <div class="emoji">🌾</div>
+          <h3>Food & Agriculture</h3>
+          <p>Sesame, cashew, cocoa, ginger and other agricultural products.</p>
+        </div>
+
+        <div class="category">
+          <div class="emoji">📱</div>
+          <h3>Electronics</h3>
+          <p>Phones, computers, accessories, solar and CCTV.</p>
+        </div>
+
+        <div class="category">
+          <div class="emoji">🏗️</div>
+          <h3>Building Materials</h3>
+          <p>Tiles, doors, roofing, aluminium and construction supplies.</p>
+        </div>
+
+        <div class="category">
+          <div class="emoji">⚙️</div>
+          <h3>Machinery</h3>
+          <p>Industrial equipment, tools and manufacturing supplies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="directions" id="trade">
+      <div class="section-title">
+        <h2>Trade Without Borders</h2>
+        <p>One platform connecting businesses in both directions.</p>
+      </div>
+
+      <div class="direction-grid">
+        <div class="direction-card">
+          <h3>🌍 Africa to the World</h3>
+          <p>Connect African suppliers with international buyers.</p>
+        </div>
+
+        <div class="direction-card">
+          <h3>🌐 World to Africa</h3>
+          <p>Discover international manufacturers and suppliers.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>NexTrade Global</h2>
+    <p>Africa to the World. The World to Africa.</p>
+    <p>© 2026 NexTrade. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
