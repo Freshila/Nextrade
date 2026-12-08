@@ -1,1 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join NexTrade Global</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7f5;
+  color: #18352b;
+  line-height: 1.6;
+}
+
+header {
+  background: #123c2d;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #9ee6b5;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.intro h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.intro p {
+  color: #64756d;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.role-selection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.role {
+  border: 2px solid #dce7e0;
+  border-radius: 10px;
+  padding: 20px;
+  cursor: pointer;
+  text-align: center;
+  background: white;
+  color: #18352b;
+  font-size: 16px;
+}
+
+.role.active {
+  border-color: #17834f;
+  background: #edf8f0;
+}
+
+.role strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.role small {
+  color: #687a70;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 23px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5dfd9;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+  color: #18352b;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #8ac9a5;
+  border-color: #17834f;
+}
+
+.submit-btn {
+  width: 100%;
+  background: #16834e;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background: #11683e;
+}
+
+.notice {
+  background: #fff8e6;
+  border: 1px solid #f0d99a;
+  padding: 13px;
+  border-radius: 7px;
+  margin-top: 18px;
+  color: #74591a;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718078;
+}
+
+@media(max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .role-selection {
+    grid-template-columns: 1fr;
+  }
+
+  .intro h1 {
+    font-size: 27px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NexTrade<span>Global</span></div>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="intro">
+    <h1>Join the Global Marketplace</h1>
+    <p>Connect your business with opportunities across Africa and the world.</p>
+  </div>
+
+  <div class="card">
+
+    <h2>How do you want to join?</h2>
+
+    <div class="role-selection">
+      <button type="button" class="role active" id="buyerBtn">
+        <strong>I'm a Buyer</strong>
+        <small>I want to find products and suppliers.</small>
+      </button>
+
+      <button type="button" class="role" id="supplierBtn">
+        <strong>I'm a Supplier</strong>
+        <small>I want to sell products internationally.</small>
+      </button>
+    </div>
+
+    <form id="registrationForm">
+
+      <h2 id="formTitle">Buyer Registration</h2>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" required
+          placeholder="Your full name">
+        </div>
+
+        <div class="field">
+          <label for="company">Company / Business Name *</label>
+          <input type="text" id="company" required
+          placeholder="Your business name">
+        </div>
+
+        <div class="field">
+          <label for="email">Business Email *</label>
+          <input type="email" id="email" required
+          placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" required
+          placeholder="+234...">
+        </div>
+
+        <div class="field">
+          <label for="country">Country *</label>
+          <input type="text" id="country" required
+          placeholder="Your country">
+        </div>
+
+        <div class="field">
+          <label for="businessType">Business Type *</label>
+          <select id="businessType" required>
+            <option value="">Select business type</option>
+            <option>Manufacturer</option>
+            <option>Wholesaler</option>
+            <option>Distributor</option>
+            <option>Retailer</option>
+            <option>Exporter</option>
+            <option>Importer</option>
+            <option>Trading Company</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="category">Main Product Category *</label>
+          <select id="category" required>
+            <option value="">Select a category</option>
+            <option>Food & Agriculture</option>
+            <option>Electronics</option>
+            <option>Building Materials</option>
+            <option>Machinery</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label id="descriptionLabel" for="description">
+            What products are you interested in buying?
+          </label>
+          <textarea id="description" required
+          placeholder="Describe the products you are looking for..."></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Continue Registration
+      </button>
+
+    </form>
+
+    <div class="notice">
+      <strong>Registration preview:</strong>
+      This page is currently a frontend prototype. Your information
+      is not submitted or stored yet. We will connect a secure database
+      before accepting real registrations.
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 NexTrade Global. Africa to the World. The World to Africa.
+</footer>
+
+<script>
+const buyerBtn = document.getElementById("buyerBtn");
+const supplierBtn = document.getElementById("supplierBtn");
+const formTitle = document.getElementById("formTitle");
+const descriptionLabel = document.getElementById("descriptionLabel");
+const description = document.getElementById("description");
+
+let selectedRole = "Buyer";
+
+buyerBtn.addEventListener("click", function() {
+  selectedRole = "Buyer";
+
+  buyerBtn.classList.add("active");
+  supplierBtn.classList.remove("active");
+
+  formTitle.textContent = "Buyer Registration";
+  descriptionLabel.textContent =
+    "What products are you interested in buying?";
+
+  description.placeholder =
+    "Describe the products you are looking for...";
+});
+
+supplierBtn.addEventListener("click", function() {
+  selectedRole = "Supplier";
+
+  supplierBtn.classList.add("active");
+  buyerBtn.classList.remove("active");
+
+  formTitle.textContent = "Supplier Registration";
+  descriptionLabel.textContent =
+    "Describe the products your business supplies";
+
+  description.placeholder =
+    "Describe your products, available quantities and target markets...";
+});
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  alert(
+    selectedRole + " registration is not active yet. " +
+    "We will enable real registration after connecting the database."
+  );
+});
+</script>
+
+</body>
+</html>
 
