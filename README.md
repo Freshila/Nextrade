@@ -1,2 +1,0 @@
-# Nextrade
-International Trading Platform
