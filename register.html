@@ -4,275 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Join NexTrade Global</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f7f5;
-  color: #18352b;
-  line-height: 1.6;
-}
-
-header {
-  background: #123c2d;
-  color: white;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.logo span {
-  color: #9ee6b5;
-}
-
-header a {
-  color: white;
-  text-decoration: none;
-}
-
-.container {
-  max-width: 850px;
-  margin: 45px auto;
-  padding: 20px;
-}
-
-.intro {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.intro h1 {
-  font-size: 34px;
-  margin-bottom: 10px;
-}
-
-.intro p {
-  color: #64756d;
-}
-
-.card {
-  background: white;
-  padding: 30px;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.06);
-}
-
-.role-selection {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-bottom: 28px;
-}
-
-.role {
-  border: 2px solid #dce7e0;
-  border-radius: 10px;
-  padding: 20px;
-  cursor: pointer;
-  text-align: center;
-  background: white;
-  color: #18352b;
-  font-size: 16px;
-}
-
-.role.active {
-  border-color: #17834f;
-  background: #edf8f0;
-}
-
-.role strong {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 5px;
-}
-
-.role small {
-  color: #687a70;
-}
-
-h2 {
-  margin-bottom: 20px;
-  font-size: 23px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.field {
-  margin-bottom: 16px;
-}
-
-.field.full {
-  grid-column: 1 / -1;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 7px;
-  font-size: 14px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d5dfd9;
-  border-radius: 7px;
-  font-size: 15px;
-  background: white;
-  color: #18352b;
-}
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid #8ac9a5;
-  border-color: #17834f;
-}
-
-.submit-btn {
-  width: 100%;
-  background: #16834e;
-  color: white;
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 10px;
-}
-
-.submit-btn:hover {
-  background: #11683e;
-}
-
-.notice {
-  background: #fff8e6;
-  border: 1px solid #f0d99a;
-  padding: 13px;
-  border-radius: 7px;
-  margin-top: 18px;
-  color: #74591a;
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #718078;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f4f7f5; color: #18352b; line-height: 1.6; }
+header { background: #123c2d; color: white; padding: 20px 7%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: #9ee6b5; }
+header a { color: white; text-decoration: none; }
+.container { max-width: 850px; margin: 45px auto; padding: 20px; }
+.intro { text-align: center; margin-bottom: 30px; }
+.intro h1 { font-size: 34px; margin-bottom: 10px; }
+.intro p { color: #64756d; }
+.card { background: white; padding: 30px; border-radius: 14px; box-shadow: 0 5px 25px rgba(0,0,0,0.06); }
+.role-selection { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 28px; }
+.role { border: 2px solid #dce7e0; border-radius: 10px; padding: 20px; cursor: pointer; text-align: center; background: white; color: #18352b; font-size: 16px; }
+.role.active { border-color: #17834f; background: #edf8f0; }
+.role strong { display: block; font-size: 19px; margin-bottom: 5px; }
+.role small { color: #687a70; }
+h2 { margin-bottom: 20px; font-size: 23px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-bottom: 16px; }
+.field.full { grid-column: 1 / -1; }
+label { display: block; font-weight: bold; margin-bottom: 7px; font-size: 14px; }
+input, select, textarea { width: 100%; padding: 13px; border: 1px solid #d5dfd9; border-radius: 7px; font-size: 15px; background: white; color: #18352b; }
+textarea { min-height: 100px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #8ac9a5; border-color: #17834f; }
+.submit-btn { width: 100%; background: #16834e; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+.submit-btn:hover { background: #11683e; }
+.notice { background: #fff8e6; border: 1px solid #f0d99a; padding: 13px; border-radius: 7px; margin-top: 18px; color: #74591a; font-size: 13px; }
+footer { text-align: center; padding: 25px; color: #718078; }
 @media(max-width: 600px) {
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .field.full {
-    grid-column: auto;
-  }
-
-  .role-selection {
-    grid-template-columns: 1fr;
-  }
-
-  .intro h1 {
-    font-size: 27px;
-  }
-
-  .card {
-    padding: 20px;
-  }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .role-selection { grid-template-columns: 1fr; }
+  .intro h1 { font-size: 27px; }
+  .card { padding: 20px; }
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">NexTrade<span>Global</span></div>
   <a href="index.html">← Back to Home</a>
 </header>
-
 <main class="container">
-
   <div class="intro">
     <h1>Join the Global Marketplace</h1>
     <p>Connect your business with opportunities across Africa and the world.</p>
   </div>
-
   <div class="card">
-
     <h2>How do you want to join?</h2>
-
     <div class="role-selection">
       <button type="button" class="role active" id="buyerBtn">
         <strong>I'm a Buyer</strong>
         <small>I want to find products and suppliers.</small>
       </button>
-
       <button type="button" class="role" id="supplierBtn">
         <strong>I'm a Supplier</strong>
         <small>I want to sell products internationally.</small>
       </button>
     </div>
-
     <form id="registrationForm">
-
       <h2 id="formTitle">Buyer Registration</h2>
-
       <div class="form-grid">
-
         <div class="field">
           <label for="fullName">Full Name *</label>
-          <input type="text" id="fullName" required
-          placeholder="Your full name">
+          <input type="text" id="fullName" required placeholder="Your full name">
         </div>
-
         <div class="field">
           <label for="company">Company / Business Name *</label>
-          <input type="text" id="company" required
-          placeholder="Your business name">
+          <input type="text" id="company" required placeholder="Your business name">
         </div>
-
         <div class="field">
           <label for="email">Business Email *</label>
-          <input type="email" id="email" required
-          placeholder="you@example.com">
+          <input type="email" id="email" required placeholder="you@example.com">
         </div>
-
         <div class="field">
           <label for="phone">Phone Number *</label>
-          <input type="tel" id="phone" required
-          placeholder="+234...">
+          <input type="tel" id="phone" required placeholder="+234...">
         </div>
-
         <div class="field">
           <label for="country">Country *</label>
-          <input type="text" id="country" required
-          placeholder="Your country">
+          <input type="text" id="country" required placeholder="Your country">
         </div>
-
         <div class="field">
           <label for="businessType">Business Type *</label>
           <select id="businessType" required>
@@ -287,16 +101,10 @@ footer {
             <option>Other</option>
           </select>
         </div>
-            <div class="field full">
-      <label for="password">Create Password *</label>
-      <input
-        type="password"
-        id="password"
-        required
-        minlength="8"
-        placeholder="At least 8 characters"
-        autocomplete="new-password">
-    </div>
+        <div class="field full">
+          <label for="password">Create Password *</label>
+          <input type="password" id="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password">
+        </div>
         <div class="field full">
           <label for="category">Main Product Category *</label>
           <select id="category" required>
@@ -308,229 +116,100 @@ footer {
             <option>Other</option>
           </select>
         </div>
-
         <div class="field full">
-          <label id="descriptionLabel" for="description">
-            What products are you interested in buying?
-          </label>
-          <textarea id="description" required
-          placeholder="Describe the products you are looking for..."></textarea>
+          <label id="descriptionLabel" for="description">What products are you interested in buying?</label>
+          <textarea id="description" required placeholder="Describe the products you are looking for..."></textarea>
         </div>
-
       </div>
-
-      <button type="submit" class="submit-btn">
-        Continue Registration
-      </button>
-
+      <button type="submit" class="submit-btn">Continue Registration</button>
     </form>
-
-    <div class="notice">
-      <strong>Registration preview:</strong>
-      This page is currently a frontend prototype. Your information
-      is not submitted or stored yet. We will connect a secure database
-      before accepting real registrations.
+    <div class="notice" id="notice">
+      <strong>Registration:</strong> After you register, check your email for a confirmation link.
     </div>
-
   </div>
 </main>
+<footer>© 2026 NexTrade Global. Africa to the World. The World to Africa.</footer>
 
-<footer>
-  © 2026 NexTrade Global. Africa to the World. The World to Africa.
-</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const SUPABASE_URL = "https://yedmcpsjenwzabejlwjs.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kcXcfA9qaXevNeHJO5jzFg_hRh_D4uw";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const buyerBtn = document.getElementById("buyerBtn");
 const supplierBtn = document.getElementById("supplierBtn");
 const formTitle = document.getElementById("formTitle");
 const descriptionLabel = document.getElementById("descriptionLabel");
 const description = document.getElementById("description");
+const form = document.getElementById("registrationForm");
+const submitBtn = form.querySelector(".submit-btn");
+const notice = document.getElementById("notice");
 
-let selectedRole = "Buyer";
+let selectedRole = "buyer";
 
-buyerBtn.addEventListener("click", function() {
-  selectedRole = "Buyer";
+function setRole(role) {
+  selectedRole = role;
+  const isBuyer = role === "buyer";
+  buyerBtn.classList.toggle("active", isBuyer);
+  supplierBtn.classList.toggle("active", !isBuyer);
+  formTitle.textContent = isBuyer ? "Buyer Registration" : "Supplier Registration";
+  descriptionLabel.textContent = isBuyer ? "What products are you interested in buying?" : "Describe the products your business supplies";
+  description.placeholder = isBuyer ? "Describe the products you are looking for..." : "Describe your products, available quantities and target markets...";
+}
 
-  buyerBtn.classList.add("active");
-  supplierBtn.classList.remove("active");
+buyerBtn.addEventListener("click", () => setRole("buyer"));
+supplierBtn.addEventListener("click", () => setRole("supplier"));
 
-  formTitle.textContent = "Buyer Registration";
-  descriptionLabel.textContent =
-    "What products are you interested in buying?";
-
-  description.placeholder =
-    "Describe the products you are looking for...";
-});
-
-supplierBtn.addEventListener("click", function() {
-  selectedRole = "Supplier";
-
-  supplierBtn.classList.add("active");
-  buyerBtn.classList.remove("active");
-
-  formTitle.textContent = "Supplier Registration";
-  descriptionLabel.textContent =
-    "Describe the products your business supplies";
-
-  description.placeholder =
-    "Describe your products, available quantities and target markets...";
-});
-
-document.getElementById("registrationForm")
-.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Creating account...";
 
-  alert(
-    selectedRole + " registration is active. " +
-    "We have enable real registration."
-  );
-});
+  try {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  // SUPABASE CONNECTION
-  const SUPABASE_URL = "https://yedmcpsjenwzabejlwjs.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_kcXcfA9qaXevNeHJO5jzFg_hRh_D4uw";
-
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  // PAGE ELEMENTS
-  const buyerBtn = document.getElementById("buyerBtn");
-  const supplierBtn = document.getElementById("supplierBtn");
-  const formTitle = document.getElementById("formTitle");
-  const descriptionLabel = document.getElementById("descriptionLabel");
-  const description = document.getElementById("description");
-  const form = document.getElementById("registrationForm");
-  const submitBtn = form.querySelector(".submit-btn");
-
-  let selectedRole = "buyer";
-
-  // BUYER SELECTION
-  buyerBtn.addEventListener("click", function () {
-    selectedRole = "buyer";
-
-    buyerBtn.classList.add("active");
-    supplierBtn.classList.remove("active");
-
-    formTitle.textContent = "Buyer Registration";
-
-    descriptionLabel.textContent =
-      "What products are you interested in buying?";
-
-    description.placeholder =
-      "Describe the products you are looking for...";
-  });
-
-  // SUPPLIER SELECTION
-  supplierBtn.addEventListener("click", function () {
-    selectedRole = "supplier";
-
-    supplierBtn.classList.add("active");
-    buyerBtn.classList.remove("active");
-
-    formTitle.textContent = "Supplier Registration";
-
-    descriptionLabel.textContent =
-      "Describe the products your business supplies";
-
-    description.placeholder =
-      "Describe your products, available quantities and target markets...";
-  });
-
-  // REGISTRATION
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Creating account...";
-
-    try {
-      const fullName =
-        document.getElementById("fullName").value.trim();
-
-      const company =
-        document.getElementById("company").value.trim();
-
-      const email =
-        document.getElementById("email").value.trim();
-
-      const phone =
-        document.getElementById("phone").value.trim();
-
-      const country =
-        document.getElementById("country").value.trim();
-
-      const businessType =
-        document.getElementById("businessType").value;
-
-      const category =
-        document.getElementById("category").value;
-
-      const password =
-        document.getElementById("password").value;
-
-      const businessDescription =
-        description.value.trim();
-
-      const { data, error } = await db.auth.signUp({
-        email: email,
-        password: password,
-
-        options: {
-          data: {
-            full_name: fullName,
-            company_name: company,
-            phone: phone,
-            country: country,
-            business_type: businessType,
-            role: selectedRole,
-            product_category: category,
-            description: businessDescription
-          }
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: window.location.origin + "/login.html",
+        data: {
+          full_name: document.getElementById("fullName").value.trim(),
+          company_name: document.getElementById("company").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          country: document.getElementById("country").value.trim(),
+          business_type: document.getElementById("businessType").value,
+          role: selectedRole,
+          product_category: document.getElementById("category").value,
+          description: description.value.trim()
         }
-      });
-
-      if (error) {
-        throw error;
       }
+    });
 
-      if (data.user) {
-        alert(
-          "Your registration was successful! " +
-          "Please check your email for the confirmation link."
-        );
+    if (error) throw error;
 
-        form.reset();
-
-        selectedRole = "buyer";
-        buyerBtn.classList.add("active");
-        supplierBtn.classList.remove("active");
-
-        formTitle.textContent = "Buyer Registration";
-        descriptionLabel.textContent =
-          "What products are you interested in buying?";
-
-        description.placeholder =
-          "Describe the products you are looking for...";
-      }
-
-    } catch (error) {
-      alert("Registration failed: " + error.message);
-
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Continue Registration";
+    // If email confirmation is ON, there is NO session yet - that's normal
+    if (data.user && !data.session) {
+      notice.innerHTML = "<strong>Check your email!</strong> We sent a confirmation link to " + email + ". Click it to activate your account, then log in.";
+      notice.style.background = "#edf8f0";
+      notice.style.borderColor = "#17834f";
+      notice.style.color = "#123c2d";
+    } else {
+      alert("Registration successful! You can now log in.");
+      window.location.href = "login.html";
     }
-  });
+    form.reset();
+    setRole("buyer");
 
+  } catch (err) {
+    alert("Registration failed: " + err.message);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Continue Registration";
+  }
 });
 </script>
 </body>
 </html>
-
