@@ -385,10 +385,11 @@ document.getElementById("registrationForm")
     "We will enable real registration after connecting the database."
   );
 });
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-  
-const SUPABASE_URL = "https://yedmcpsjenwzabejlwjs.superbase.co";
+const SUPABASE_URL = "https://yedmcpsjenwzabejwjws.supabase.co";
 const SUPABASE_KEY = "sb_publishable_kcXcfA9qaXevNeHJO5jzFg_hRh_D4uw";
 
 const db = window.supabase.createClient(
@@ -436,30 +437,20 @@ form.addEventListener("submit", async function(event) {
   button.disabled = true;
   button.textContent = "Creating account...";
 
-  const fullName = document.getElementById("fullName").value.trim();
-  const company = document.getElementById("company").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const country = document.getElementById("country").value.trim();
-  const businessType = document.getElementById("businessType").value;
-  const category = document.getElementById("category").value;
-  const password = document.getElementById("password").value;
-  const businessDescription = description.value.trim();
-
   try {
     const { data, error } = await db.auth.signUp({
-      email: email,
-      password: password,
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value,
       options: {
         data: {
-          full_name: fullName,
-          company_name: company,
-          phone: phone,
-          country: country,
-          business_type: businessType,
+          full_name: document.getElementById("fullName").value.trim(),
+          company_name: document.getElementById("company").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          country: document.getElementById("country").value.trim(),
+          business_type: document.getElementById("businessType").value,
           role: selectedRole,
-          product_category: category,
-          description: businessDescription
+          product_category: document.getElementById("category").value,
+          description: description.value.trim()
         }
       }
     });
@@ -467,10 +458,7 @@ form.addEventListener("submit", async function(event) {
     if (error) throw error;
 
     if (data.user) {
-      alert(
-        "Registration successful! Please check your email " +
-        "for a confirmation link before logging in."
-      );
+      alert("Registration successful! Please check your email for the confirmation link.");
       form.reset();
     }
 
@@ -481,7 +469,7 @@ form.addEventListener("submit", async function(event) {
     button.textContent = "Continue Registration";
   }
 });
-<script>
+</script>
+
 </body>
 </html>
-
