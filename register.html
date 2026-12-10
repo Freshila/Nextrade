@@ -386,7 +386,102 @@ document.getElementById("registrationForm")
   );
 });
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
 
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const buyerBtn = document.getElementById("buyerBtn");
+const supplierBtn = document.getElementById("supplierBtn");
+const formTitle = document.getElementById("formTitle");
+const descriptionLabel = document.getElementById("descriptionLabel");
+const description = document.getElementById("description");
+const form = document.getElementById("registrationForm");
+
+let selectedRole = "buyer";
+
+buyerBtn.addEventListener("click", function() {
+  selectedRole = "buyer";
+  buyerBtn.classList.add("active");
+  supplierBtn.classList.remove("active");
+
+  formTitle.textContent = "Buyer Registration";
+  descriptionLabel.textContent =
+    "What products are you interested in buying?";
+  description.placeholder =
+    "Describe the products you are looking for...";
+});
+
+supplierBtn.addEventListener("click", function() {
+  selectedRole = "supplier";
+  supplierBtn.classList.add("active");
+  buyerBtn.classList.remove("active");
+
+  formTitle.textContent = "Supplier Registration";
+  descriptionLabel.textContent =
+    "Describe the products your business supplies";
+  description.placeholder =
+    "Describe your products, available quantities and target markets...";
+});
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = form.querySelector(".submit-btn");
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const company = document.getElementById("company").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const country = document.getElementById("country").value.trim();
+  const businessType = document.getElementById("businessType").value;
+  const category = document.getElementById("category").value;
+  const password = document.getElementById("password").value;
+  const businessDescription = description.value.trim();
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: fullName,
+          company_name: company,
+          phone: phone,
+          country: country,
+          business_type: businessType,
+          role: selectedRole,
+          product_category: category,
+          description: businessDescription
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.user) {
+      alert(
+        "Registration successful! Please check your email " +
+        "for a confirmation link before logging in."
+      );
+      form.reset();
+    }
+
+  } catch (error) {
+    alert("Registration failed: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Continue Registration";
+  }
+});
+<script>
 </body>
 </html>
 
