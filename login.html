@@ -1,0 +1,50 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Login - NexTrade</title>  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+<style>  
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}  
+  body{background:#0f3d2e;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}  
+  .box{background:#fff;width:100%;max-width:400px;padding:30px;border-radius:16px;text-align:center}  
+  .logo{font-size:28px;font-weight:900;color:#0f3d2e;margin-bottom:5px}  
+  .logo span{color:#f5c518}  
+  p{color:#666;font-size:14px;margin-bottom:20px}  
+  input{width:100%;padding:13px;margin-bottom:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}  
+  button{width:100%;padding:14px;background:#0f3d2e;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}  
+  button:disabled{opacity:.6}  
+  #msg{margin-top:15px;font-size:14px;color:red;min-height:20px}  
+  a{color:#0f3d2e;font-weight:700;text-decoration:none}  
+  .link{margin-top:15px;font-size:14px}  
+</style>  
+</head>  
+<body>  
+<div class="box">  
+  <div class="logo">Nex<span>Trade</span></div>  
+  <p>Welcome back. Login to your account.</p>  
+  <input type="email" id="email" placeholder="Email address" />  
+  <input type="password" id="password" placeholder="Password" />  
+  <button id="loginBtn" onclick="login()">Login</button>  
+  <div id="msg"></div>  
+  <div class="link">No account? <a href="register.html">Register</a></div>  
+  <div class="link"><a href="index.html">← Back to Home</a></div>  
+</div>  <script>  
+  const supabaseUrl = "https://yedmcpsjenwzabejlwjs.supabase.co";  
+  const supabaseKey = "PASTE_YOUR_ANON_KEY_HERE";  
+  const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);  
+  
+  async function login() {  
+    const email = document.getElementById('email').value.trim();  
+    const password = document.getElementById('password').value;  
+    const msg = document.getElementById('msg');  
+    const btn = document.getElementById('loginBtn');  
+    if(!email || !password){ msg.textContent = "Please enter email and password"; return; }  
+    btn.disabled = true; btn.textContent = "Logging in...";  
+    msg.textContent = "";  
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });  
+    if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "Login"; }  
+    else { msg.style.color = "green"; msg.textContent = "Login successful! Redirecting..."; setTimeout(()=>{ window.location.href = "index.html"; }, 1000); }  
+  }  
+</script>  </body>  
+</html>
