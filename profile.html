@@ -39,7 +39,7 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <div class="modal" id="postModal"><div class="modal-box"><h3>Post Your Goods</h3><br><input id="title" placeholder="What are you selling? e.g. iPhone 13"><input id="price" type="number" placeholder="Price in ₦"><textarea id="desc" placeholder="Description, condition, location..."></textarea><input type="file" id="mediaInput" accept="image/*,video/*"><button class="btn btn-yellow" id="publishBtn" style="width:100%">Publish Goods</button><button class="btn" onclick="closeModal('postModal')" style="width:100%;margin-top:8px">Cancel</button><p id="postMsg" style="font-size:13px;text-align:center;margin-top:8px"></p></div></div>
 
 <script>
-<script src="config.js"></script>
+const supabase = db;
 let currentUser=null;
 function openModal(id){document.getElementById(id).classList.add('open')} function closeModal(id){document.getElementById(id).classList.remove('open')} function showTab(){}
 async function load(){
