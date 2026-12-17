@@ -4,7 +4,7 @@
 <style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f4f6f8}header{background:#0f3d2e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between}header a{color:#fff;text-decoration:none}.wrap{max-width:600px;margin:0 auto;height:calc(100vh - 50px);display:flex;flex-direction:column}.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}.msg{max-width:75%;padding:10px 14px;border-radius:16px;font-size:14px}.mine{background:#0f3d2e;color:#fff;align-self:flex-end}.theirs{background:#fff;align-self:flex-start}.box{display:flex;gap:8px;padding:12px;background:#fff}.box input{flex:1;padding:12px;border:1px solid #ddd;border-radius:999px}.box button{background:#f5c518;border:none;padding:12px 20px;border-radius:999px;font-weight:800}</style></head><body>
 <header><b>NexTrade Chat</b><a href="feed.html">← Marketplace</a></header><div class="wrap"><div class="msgs" id="msgs">Loading chat...</div><div class="box"><input id="text" placeholder="Type a message..."><button id="send">Send</button></div></div>
 <script>
-const supabaseUrl="https://yedmcpsjenwzabejlwjs.supabase.co"; const supabaseKey="sb_publishable_kcXcfA9qaXevNeHJO5jzFg_hRh_D4uw"; const client=window.supabase.createClient(supabaseUrl,supabaseKey);
+<script src="config.js"></script>
 const to=new URLSearchParams(location.search).get('to'); let me=null;
 async function load(){ const {data:{user}}=await client.auth.getUser(); if(!user){location.href="login.html";return} me=user;
   const {data}=await client.from('messages').select('*').or(`and(sender_id.eq.${me.id},receiver_id.eq.${to}),and(sender_id.eq.${to},receiver_id.eq.${me.id})`).order('created_at',{ascending:true});
