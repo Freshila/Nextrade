@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login - NexTrade</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script src="supabase.js"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
   body{background:#0f3d2e;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
@@ -33,10 +34,7 @@
 </div>
 
 <script>
-  const supabaseUrl = "https://yedmcpsjenwzabejlwjs.supabase.co";
-  const supabaseKey = "sb_publishable_kcXcfA9qaXevNeHJO5jzFg_hRh_D4uw";
-  const client = window.supabase.createClient(supabaseUrl, supabaseKey);
-
+  const supabase = db;
   document.getElementById('loginBtn').addEventListener('click', async function() {
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
