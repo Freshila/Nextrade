@@ -3,6 +3,7 @@
 <meta name="description" content="NexTrade Global connects African businesses with international buyers and suppliers.">
 <title>NexTrade Global | Africa to the World</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script src="supabase.js"></script>
 <style>
 :root{--blue:#176b9b;--dark:#15354b;--orange:#f2a63b;--green:#238b69;--light:#f4f8fb;--text:#30495b}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Arial,sans-serif;color:var(--dark);background:white;line-height:1.6}a{text-decoration:none}.container{width:90%;max-width:1200px;margin:auto}
@@ -45,8 +46,7 @@ footer{background:#102b3e;color:white;padding:50px 0 20px}.footer-grid{display:g
 </main>
 <footer><div class="container"><div class="footer-grid"><div><h3 class="logo" style="color:white">NexTrade<span>.</span></h3><p>Connecting African businesses with global opportunities. Africa to the World. The World to Africa.</p><p style="margin-top:12px">📧 ismailysb192@gmail.com<br>💬 WhatsApp: 09045054355</p></div><div><h3>Explore</h3><a href="#home">Home</a><a href="#categories">Categories</a><a href="feed.html">Marketplace</a></div><div><h3>Business</h3><a href="#trade">How it works</a><a href="#contact">Contact us</a><a href="login.html">Login</a></div></div><div class="footer-bottom">© 2026 NexTrade Global. Built for global trade.</div></div></footer>
 <script>
-const supabaseUrl="https://yedmcpsjenwzabejlwjs.supabase.co"; const supabaseKey="sb_publishable_kcXcfA9qaXevNeHJO5jzFg_hRh_D4uw"; const client=window.supabase.createClient(supabaseUrl,supabaseKey);
-async function load(){
+const client = db;
  const {data:posts}=await client.from('posts').select('*').order('created_at',{ascending:false}).limit(6);
  const {data:profiles}=await client.from('profiles').select('*');
  const grid=document.getElementById('grid'); if(!posts?.length){grid.innerHTML="<p style='grid-column:1/-1;text-align:center'>No live goods yet. Be the first to <a href='register.html'>post goods</a>!</p>";return}
