@@ -16,12 +16,12 @@ header{background:#0f3d2e;color:#fff;padding:14px 20px;display:flex;justify-cont
 <script>
 let me=null;
 async function load(){
-  const {data:{user}}=await client.auth.getUser(); me=user;
-  const {data:posts, error}=await client.from('posts').select('*').order('created_at',{ascending:false});
+  const {data:{user}}=await db.auth.getUser(); me=user;
+  const {data:posts, error}=await db.from('posts').select('*').order('created_at',{ascending:false});
   if(error){document.getElementById('feed').innerHTML="Error: "+error.message; return}
-  const {data:profiles}=await client.from('profiles').select('*');
-  const {data:likes}=await client.from('likes').select('*'); 
-  const {data:comments}=await client.from('comments').select('*').order('created_at',{ascending:true});
+  const {data:profiles}=await db.from('profiles').select('*');
+  const {data:likes}=await db.from('likes').select('*'); 
+  const {data:comments}=await db.from('comments').select('*').order('created_at',{ascending:true});
   const feed=document.getElementById('feed'); feed.innerHTML=posts?.length?"":"<p>No goods yet. Be the first to post!</p>";
   posts?.forEach(p=>{
     const prof = profiles?.find(x=>x.id===p.user_id);
@@ -41,8 +41,8 @@ async function load(){
 }
 async function toggleLike(postId,btn){
   if(!me){location.href="login.html";return}
-  const {data:existing}=await client.from('likes').select('*').eq('post_id',postId).eq('user_id',me.id).maybeSingle();
-  if(existing) await client.from('likes').delete().eq('id',existing.id); else await client.from('likes').insert({post_id:postId,user_id:me.id});
+  const {data:existing}=await db.from('likes').select('*').eq('post_id',postId).eq('user_id',me.id).maybeSingle();
+  if(existing) await db.from('likes').delete().eq('id',existing.id); else await client.from('likes').insert({post_id:postId,user_id:me.id});
   load();
 }
 async function addComment(postId){
