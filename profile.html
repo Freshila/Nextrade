@@ -24,7 +24,7 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;z-index:50;padding:16px}.modal.open{display:flex}.modal-box{background:#fff;width:100%;max-width:480px;border-radius:16px;padding:22px;max-height:90vh;overflow:auto}
 #msg{text-align:center;font-size:14px;margin-top:10px}
 </style></head><body>
-<header><b>Nex<span>Trade</span></b><div><a href="feed.html">Marketplace</a><a href="profile.html">Profile</a><a href="#" id="logoutLink">Logout</a></div></header>
+<header><b>Nex<span>Trade</span></b><div style="display:flex;align-items:center"><a href="feed.html">Marketplace</a><a href="#" id="logoutLink">Logout</a><a href="profile.html" title="My Profile"><img id="navAvatar" src="https://ui-avatars.com/api/?name=Me" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #f5c518;margin-left:16px;display:block"></a></div></header>
 <div class="cover"></div>
 <div class="wrap"><div class="card">
 <div class="top"><div class="avatar-wrap"><div class="avatar" id="avatar">?</div><label class="cam" for="avatarInput">📷</label><input type="file" id="avatarInput" accept="image/*" hidden></div>
@@ -42,14 +42,14 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 let currentUser=null;
 function openModal(id){document.getElementById(id).classList.add('open')} function closeModal(id){document.getElementById(id).classList.remove('open')} function showTab(){}
 async function load(){
-  const {data:{user}}=await client.auth.getUser(); if(!user){location.href="login.html";return} currentUser=user;
-  const {data:profile}=await client.from('profiles').select('*').eq('id',user.id).single();
+  const {data:{user}}=await db.auth.getUser(); if(!user){location.href="login.html";return} currentUser=user;
+  const {data:profile}=await db.from('profiles').select('*').eq('id',user.id).single();
   const name=profile?.full_name||user.user_metadata?.full_name||user.email.split('@')[0];
   document.getElementById('name').textContent=name; document.getElementById('email').textContent=user.email;
   document.getElementById('bioText').textContent=profile?.bio||"No bio yet."; document.getElementById('fullName').value=profile?.full_name||""; document.getElementById('bio').value=profile?.bio||"";
   const avatarEl=document.getElementById('avatar');
   if(profile?.avatar_url){avatarEl.innerHTML=`<img src="${profile.avatar_url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`} else avatarEl.textContent=name.charAt(0).toUpperCase();
-  const {data:posts}=await client.from('posts').select('*,likes(count)').eq('user_id',user.id).order('created_at',{ascending:false});
+  const {data:posts}=await db.from('posts').select('*,likes(count)').eq('user_id',user.id).order('created_at',{ascending:false});
   document.getElementById('postCount').textContent=posts?.length||0;
   let likes=0; posts?.forEach(p=>likes+=p.likes?.length||0); document.getElementById('likeCount').textContent=likes;
   const grid=document.getElementById('myGrid'); grid.innerHTML=posts?.length? "":"<p style='color:#888'>No posts yet.</p>";
@@ -59,25 +59,25 @@ load();
 document.getElementById('avatarInput').addEventListener('change', async e=>{
   const file=e.target.files[0]; if(!file) return; document.getElementById('msg').textContent="Uploading photo...";
   const path=`${currentUser.id}/${Date.now()}-${file.name}`;
-  const {error}=await client.storage.from('avatars').upload(path,file,{upsert:true});
+  const {error}=await db.storage.from('avatars').upload(path,file,{upsert:true});
   if(error){document.getElementById('msg').textContent=error.message;return}
-  const {data}=client.storage.from('avatars').getPublicUrl(path);
-  await client.from('profiles').upsert({id:currentUser.id,avatar_url:data.publicUrl});
+  const {data}=db.storage.from('avatars').getPublicUrl(path);
+  await db.from('profiles').upsert({id:currentUser.id,avatar_url:data.publicUrl});
   document.getElementById('msg').textContent="Photo updated!"; location.reload();
 });
 document.getElementById('saveProfile').addEventListener('click', async ()=>{
   const full_name=document.getElementById('fullName').value.trim(); const bio=document.getElementById('bio').value.trim();
-  await client.from('profiles').upsert({id:currentUser.id,full_name,bio});
-  await client.auth.updateUser({data:{full_name}}); closeModal('editModal'); load();
+  await db.from('profiles').upsert({id:currentUser.id,full_name,bio});
+  await db.auth.updateUser({data:{full_name}}); closeModal('editModal'); load();
 });
 document.getElementById('publishBtn').addEventListener('click', async ()=>{
   const title=document.getElementById('title').value.trim(); const price=document.getElementById('price').value; const description=document.getElementById('desc').value.trim(); const file=document.getElementById('mediaInput').files[0];
   const m=document.getElementById('postMsg'); if(!title||!price||!file){m.textContent="Title, price and photo/video required";return}
   m.textContent="Publishing..."; const media_type=file.type.startsWith('video')?'video':'image'; const path=`${currentUser.id}/${Date.now()}-${file.name}`;
-  const {error:upErr}=await client.storage.from('posts').upload(path,file); if(upErr){m.textContent=upErr.message;return}
-  const {data}=client.storage.from('posts').getPublicUrl(path);
-  const {error}=await client.from('posts').insert({user_id:currentUser.id,title,price:parseFloat(price),description,media_url:data.publicUrl,media_type});
+  const {error:upErr}=await db.storage.from('posts').upload(path,file); if(upErr){m.textContent=upErr.message;return}
+  const {data}=db.storage.from('posts').getPublicUrl(path);
+  const {error}=await db.from('posts').insert({user_id:currentUser.id,title,price:parseFloat(price),description,media_url:data.publicUrl,media_type});
   if(error){m.textContent=error.message}else{m.textContent="Published!"; setTimeout(()=>{closeModal('postModal');load()},800)}
 });
-document.getElementById('logoutLink').addEventListener('click', async e=>{e.preventDefault(); await client.auth.signOut(); location.href="login.html"});
+document.getElementById('logoutLink').addEventListener('click', async e=>{e.preventDefault(); await db.auth.signOut(); location.href="login.html"});
 </script></body></html>
