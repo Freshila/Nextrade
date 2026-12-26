@@ -55,4 +55,27 @@ footer{background:#102b3e;color:white;padding:50px 0 20px}.footer-grid{display:g
  }).join('');
 }
 load();
-</script></body></html>
+</script>
+<!-- your page content above -->
+
+<script>
+async function checkLogin(){
+  const { data: { user } } = await db.auth.getUser();
+  if(user){
+    document.getElementById('loginLink').style.display = 'none';
+    document.getElementById('joinBtn').style.display = 'none';
+    document.getElementById('profileLink').style.display = '';
+    document.getElementById('logoutLink').style.display = '';
+  }
+}
+checkLogin();
+
+document.getElementById('logoutLink').addEventListener('click', async function(e){
+  e.preventDefault();
+  await db.auth.signOut();
+  window.location.href = 'index.html';
+});
+</script>
+</body>
+</html>
+</body></html>
