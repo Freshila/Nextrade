@@ -20,7 +20,6 @@
   a{color:#0f3d2e;font-weight:700;text-decoration:none}
   .link{margin-top:15px;font-size:14px}
 </style>
- const supabase = db;
 </head>
 <body>
 <div class="box">
@@ -43,7 +42,7 @@
     if(!email || !password){ msg.textContent = "Please enter email and password"; return; }
     btn.disabled = true; btn.textContent = "Logging in...";
     msg.textContent = "";
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
     if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "Login"; }
     else { msg.style.color = "green"; msg.textContent = "Login successful! Redirecting..."; setTimeout(()=>{ window.location.href = "index.html"; }, 1000); }
   });
