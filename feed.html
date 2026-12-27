@@ -11,12 +11,13 @@ header{background:#0f3d2e;color:#fff;padding:14px 20px;display:flex;justify-cont
 .comments{padding:0 14px 14px;font-size:13px;color:#333}.cbox{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #eee}.cbox input{flex:1;padding:10px;border:1px solid #ddd;border-radius:999px}.cbox button{background:#0f3d2e;color:#fff;border:none;padding:10px 16px;border-radius:999px;font-weight:700}
 .chatbtn{background:#f5c518!important;padding:8px 14px!important;border-radius:999px!important}
 </style></head><body>
-<header><b>Nex<span>Trade</span></b><div><a href="feed.html">Marketplace</a><a href="profile.html">My Profile</a></div></header>
+<header><b>Nex<span>Trade</span></b><div style="display:flex;align-items:center"><a href="index.html">Home</a><a href="feed.html">Marketplace</a><a href="profile.html" title="My Profile"><img id="navAvatar" src="https://ui-avatars.com/api/?name=Me" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #f5c518;margin-left:16px;display:block"></a></div></header>
 <div class="wrap"><h2 style="margin-bottom:12px">Marketplace 🛍️</h2><div id="feed">Loading goods...</div></div>
 <script>
 let me=null;
 async function load(){
   const {data:{user}}=await db.auth.getUser(); me=user;
+if(user){const {data:myProfile}=await db.from('profiles').select('*').eq('id',user.id).single(); if(myProfile?.avatar_url){document.getElementById('navAvatar').src=myProfile.avatar_url;}}
   const {data:posts, error}=await db.from('posts').select('*').order('created_at',{ascending:false});
   if(error){document.getElementById('feed').innerHTML="Error: "+error.message; return}
   const {data:profiles}=await db.from('profiles').select('*');
